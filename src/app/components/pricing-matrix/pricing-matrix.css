@@ -1,0 +1,116 @@
+.panel {
+  border: 1px solid #d7dce7;
+  background: #fff;
+}
+
+.panel__header {
+  align-items: center;
+  background: #2f4687;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  font-size: 0.92rem;
+  font-weight: 700;
+  justify-content: space-between;
+  letter-spacing: 0;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  text-transform: uppercase;
+  width: 100%;
+}
+
+.panel__icon {
+  font-size: 1.2rem;
+}
+
+.panel__body {
+  padding: 1rem 1.25rem 1.4rem;
+}
+
+.add-button {
+  background: #60c6df;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  padding: 0.55rem 0.8rem;
+}
+
+.matrix-shell {
+  background: #eef3fa;
+  border: 1px solid #e5e9f1;
+  overflow-x: auto;
+  padding: 0.55rem;
+}
+
+.matrix {
+  border-collapse: separate;
+  border-spacing: 0.55rem;
+  min-width: max-content;
+  width: 100%;
+}
+
+th,
+td {
+  min-width: 132px;
+  vertical-align: top;
+}
+
+.sticky-col {
+  background: #eef3fa;
+  left: 0;
+  position: sticky;
+  z-index: 1;
+}
+
+label,
+.discount span {
+  color: #4b5565;
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+input {
+  background: #f7f7f7;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  color: #2c3440;
+  font: inherit;
+  min-height: 2.2rem;
+  padding: 0.45rem 0.55rem;
+  width: 100%;
+}
+
+.remove-button {
+  background: transparent;
+  border: 0;
+  color: #4b5565;
+  cursor: pointer;
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 0 0 0.25rem auto;
+  padding: 0;
+}
+
+.discount {
+  display: block;
+  margin-top: 1rem;
+  max-width: 240px;
+}
+
+@media (max-width: 720px) {
+  .panel__body {
+    padding: 0.8rem;
+  }
+
+  th,
+  td {
+    min-width: 112px;
+  }
+}

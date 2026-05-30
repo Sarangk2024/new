@@ -1,0 +1,77 @@
+<section class="panel">
+  <button class="panel__header" type="button" (click)="toggleOpen.emit()">
+    <span>{{ section().label }}</span>
+    <span class="panel__icon">{{ section().open ? '-' : '+' }}</span>
+  </button>
+
+  @if (section().open) {
+    <div class="panel__body">
+      <button class="add-button" type="button" (click)="addColumn.emit()">+ Add Column</button>
+
+      <div class="matrix-shell">
+        <table class="matrix">
+          <thead>
+            <tr>
+              @if (section().kind === 'size') {
+                <th class="sticky-col">Size</th>
+              }
+              @for (tier of section().itemTiers; track $index; let columnIndex = $index) {
+                <th>
+                  <button
+                    class="remove-button"
+                    type="button"
+                    aria-label="Remove pricing column"
+                    (click)="removeColumn.emit(columnIndex)"
+                  >
+                    x
+                  </button>
+                  <input
+                    aria-label="Item tier"
+                    [value]="tier"
+                    (input)="tierChanged.emit({ columnIndex, value: eventValue($event) })"
+                  />
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of section().rows; track row.id; let rowIndex = $index) {
+              <tr>
+                @if (section().kind === 'size') {
+                  <th class="sticky-col">
+                    <label>Size</label>
+                    <input
+                      aria-label="Size tier"
+                      [value]="row.label"
+                      (input)="rowLabelChanged.emit({ rowIndex, value: eventValue($event) })"
+                    />
+                  </th>
+                }
+
+                @for (price of row.values; track $index; let columnIndex = $index) {
+                  <td>
+                    <label>{{ row.label || 'Price' }}</label>
+                    <input
+                      aria-label="Price value"
+                      [value]="price"
+                      (input)="priceChanged.emit({ rowIndex, columnIndex, value: eventValue($event) })"
+                    />
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <label class="discount">
+        <span>Discount *</span>
+        <input
+          aria-label="Discount"
+          [value]="section().discount"
+          (input)="discountChanged.emit(eventValue($event))"
+        />
+      </label>
+    </div>
+  }
+</section>

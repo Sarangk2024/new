@@ -1,0 +1,58 @@
+<main class="app-shell">
+  <header class="topbar">
+    <div>
+      <p>Dynamic Pricing Management</p>
+      <h1>{{ pricingModel().title }}</h1>
+    </div>
+    <div class="summary">
+      <span>{{ totalMatrices() }} pricing tables</span>
+      <span>{{ totalCharges() }} charges</span>
+    </div>
+  </header>
+
+  @if (isLoaded()) {
+    <div class="workspace">
+      @for (section of pricingModel().sections; track section.id; let sectionIndex = $index) {
+        <app-pricing-matrix
+          [section]="section"
+          (toggleOpen)="togglePricingSection(sectionIndex)"
+          (addColumn)="addPricingColumn(sectionIndex)"
+          (removeColumn)="removePricingColumn(sectionIndex, $event)"
+          (tierChanged)="updateTier(sectionIndex, $event.columnIndex, $event.value)"
+          (priceChanged)="
+            updatePrice(sectionIndex, $event.rowIndex, $event.columnIndex, $event.value)
+          "
+          (rowLabelChanged)="updateRowLabel(sectionIndex, $event.rowIndex, $event.value)"
+          (discountChanged)="updateDiscount(sectionIndex, $event)"
+        />
+      }
+
+      @for (chargeSection of pricingModel().charges; track chargeSection.id; let sectionIndex = $index) {
+        <app-additional-charges
+          [section]="chargeSection"
+          (toggleOpen)="toggleChargeSection(sectionIndex)"
+          (fieldChanged)="
+            updateChargeField(
+              sectionIndex,
+              $event.chargeIndex,
+              $event.fieldIndex,
+              $event.valueIndex,
+              $event.value
+            )
+          "
+          (addValue)="addChargeValue(sectionIndex, $event.chargeIndex, $event.fieldIndex)"
+          (removeValue)="
+            removeChargeValue(
+              sectionIndex,
+              $event.chargeIndex,
+              $event.fieldIndex,
+              $event.valueIndex
+            )
+          "
+        />
+      }
+    </div>
+  } @else {
+    <div class="loading">Loading pricing data...</div>
+  }
+</main>

@@ -1,0 +1,73 @@
+<section class="panel">
+  <button class="panel__header" type="button" (click)="toggleOpen.emit()">
+    <span>{{ section().label }}</span>
+    <span class="panel__icon">{{ section().open ? '-' : '+' }}</span>
+  </button>
+
+  @if (section().open) {
+    <div class="panel__body">
+      @for (charge of section().charges; track charge.id; let chargeIndex = $index) {
+        <article class="charge">
+          <h3>{{ charge.label }}</h3>
+
+          <div class="charge__grid">
+            @for (field of charge.fields; track field.key; let fieldIndex = $index) {
+              <div class="field">
+                <label>{{ field.label }} *</label>
+
+                @if (isList(field.value)) {
+                  <div class="value-list">
+                    @for (value of field.value; track $index; let valueIndex = $index) {
+                      <div class="value-list__row">
+                        <input
+                          [attr.aria-label]="field.label"
+                          [value]="value"
+                          (input)="
+                            fieldChanged.emit({
+                              chargeIndex,
+                              fieldIndex,
+                              valueIndex,
+                              value: eventValue($event)
+                            })
+                          "
+                        />
+                        <button
+                          class="icon-button"
+                          type="button"
+                          aria-label="Remove value"
+                          (click)="removeValue.emit({ chargeIndex, fieldIndex, valueIndex })"
+                        >
+                          x
+                        </button>
+                      </div>
+                    }
+                    <button
+                      class="mini-button"
+                      type="button"
+                      (click)="addValue.emit({ chargeIndex, fieldIndex })"
+                    >
+                      + Add value
+                    </button>
+                  </div>
+                } @else {
+                  <input
+                    [attr.aria-label]="field.label"
+                    [value]="field.value"
+                    (input)="
+                      fieldChanged.emit({
+                        chargeIndex,
+                        fieldIndex,
+                        valueIndex: null,
+                        value: eventValue($event)
+                      })
+                    "
+                  />
+                }
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>
